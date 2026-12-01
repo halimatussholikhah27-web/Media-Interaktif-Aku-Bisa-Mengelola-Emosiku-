@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aku Bisa Mengelola Emosiku - PID Kelas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka for playful child-friendly look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            coral: '#FF6B6B',
+                            teal: '#4ECDC4',
+                            yellow: '#FFE66D',
+                            mint: '#A8E6CF',
+                            purple: '#9B51E0',
+                            sky: '#74B9FF',
+                            softPink: '#FFD3E0',
+                            warmBg: '#FAF8F5'
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-soft': 'bounce 2s infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Touch optimization for PID Screens */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        .touch-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .touch-btn:active {
+            transform: scale(0.93);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- TOP NAVIGATION & CLASS HEADER BANNER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            
+            <!-- App Title & Tagline -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-coral via-brand-yellow to-brand-teal flex items-center justify-center text-white text-2xl shadow-md animate-bounce-soft">
+                    🦋
+                </div>
+                <div>
+                    <h1 class="font-fredoka text-xl lg:text-2xl text-slate-800 font-bold tracking-wide flex items-center gap-2">
+                        Aku Bisa Mengelola Emosiku
+                    </h1>
+                    <p class="text-xs lg:text-sm text-slate-500 font-medium">
+                        "Semua emosi boleh, perilakunya yang kita pilih."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Active Class Banner Display -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+                <div class="flex items-center bg-emerald-50 border-2 border-emerald-300 rounded-2xl px-4 py-2 shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-emerald-600 mr-2 text-lg"></i>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-emerald-600 block leading-tight">Kelas Hari Ini:</span>
+                        <span id="activeClassBanner" class="font-fredoka text-sm font-bold text-emerald-900">Kelas 4B - Ceria</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Touch Friendly Main Navigation Tabs -->
+        <div class="max-w-7xl mx-auto mt-3 pt-2 border-t border-slate-100 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto pb-1">
+            <button onclick="switchTab('tab-hero')" id="btn-tab-hero" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-brand-teal text-white shadow-sm touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-house"></i> 1. Beranda & Kelas
+            </button>
+            <button onclick="switchTab('tab-emotions')" id="btn-tab-emotions" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-face-smile"></i> 2. Kenali Emosi
+            </button>
+            <button onclick="switchTab('tab-checkin')" id="btn-tab-checkin" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-heart-pulse text-brand-coral"></i> 3. Cek Perasaan Siswa
+            </button>
+            <button onclick="switchTab('tab-game')" id="btn-tab-game" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-trophy text-amber-500"></i> 4. Game Tarik Tambang
+            </button>
+            <button onclick="switchTab('tab-breathing')" id="btn-tab-breathing" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-wind text-sky-500"></i> 5. Turning Red & Napas
+            </button>
+            <button onclick="switchTab('tab-butterfly')" id="btn-tab-butterfly" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap">
+                <i class="fa-solid fa-hands-holding text-purple-500"></i> 6. Butterfly Hug
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 flex-1 w-full">
+
+        <!-- ================= SECTION 1: BERANDA & KELAS HARI INI ================= -->
+        <section id="tab-hero" class="tab-content block space-y-8">
+            <!-- Hero Banner Card -->
+            <div class="bg-gradient-to-r from-amber-400 via-rose-400 to-purple-500 rounded-3xl p-6 lg:p-10 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-2xl space-y-4 relative z-10">
+                    <span class="bg-white/20 backdrop-blur-md text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest border border-white/30">
+                        Papan Interaktif Digital Kelas
+                    </span>
+                    <h2 class="font-fredoka text-3xl lg:text-5xl font-bold leading-tight">
+                        Aku Bisa Mengelola Emosiku 🌈
+                    </h2>
+                    <p class="text-white/90 text-sm lg:text-base leading-relaxed">
+                        Ayo kenali perasaanmu, tenangkan diri, dan ungkapkan dengan cara yang baik. <b>Semua emosi boleh, perilakunya yang kita pilih.</b>
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('tab-emotions')" class="px-6 py-3 bg-white text-rose-600 font-fredoka font-bold rounded-2xl shadow-lg hover:bg-amber-50 touch-btn text-sm flex items-center gap-2">
+                            Mulai Kenali Emosi <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Playful Hero Mascot Graphic -->
+                <div class="relative z-10 flex items-center justify-center">
+                    <div class="w-40 h-40 lg:w-48 lg:h-48 bg-white/20 backdrop-blur-md rounded-full border-4 border-white/40 flex items-center justify-center text-7xl shadow-2xl animate-float-slow">
+                        🥰
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Name Set Box -->
+            <div class="bg-white rounded-3xl p-6 lg:p-8 border-2 border-slate-200 shadow-sm max-w-3xl mx-auto space-y-4 text-center">
+                <div class="space-y-1">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Pengaturan Awal PID</span>
+                    <h3 class="font-fredoka text-2xl font-bold text-slate-800">Tulis Kelas Hari Ini ✏️</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm">Ketikkan nama kelas sebelum memulai kegiatan pembelajaran sosial-emosional.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+                    <input type="text" id="inputClassHome" value="Kelas 4B - Ceria" 
+                           placeholder="Tulis Kelas Hari Ini..." 
+                           class="w-full bg-slate-50 border-2 border-slate-300 focus:border-brand-teal rounded-2xl px-5 py-3.5 text-slate-800 font-fredoka font-bold text-lg focus:outline-none transition-colors text-center">
+                    <button onclick="saveClassNameHome()" class="w-full sm:w-auto px-8 py-3.5 bg-brand-teal hover:bg-teal-500 text-white font-fredoka font-bold rounded-2xl shadow-md touch-btn text-base flex items-center justify-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Kelas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: KENALI EMOSIMU (KARTU INTERAKTIF) ================= -->
+        <section id="tab-emotions" class="tab-content hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Edukasi Emosi Dasar</span>
+                <h2 class="font-fredoka text-2xl lg:text-3xl font-bold text-slate-800">Mari Kenali Berbagai Perasaan Kita</h2>
+                <p class="text-slate-600 text-sm">Tekan salah satu kartu emosi di bawah ini untuk mempelajari penjelasan singkat ramah anak dan cara sehat mengelolanya!</p>
+            </div>
+
+            <!-- Emotion Cards Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:gap-6">
+                <!-- Card 1: Senang -->
+                <div onclick="openEmotionModal('senang')" class="bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-amber-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😄
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-amber-900">Senang / Gembira</h3>
+                    <p class="text-xs text-amber-700 mt-1">Saat sesuatu yang menyenangkan terjadi</p>
+                    <span class="mt-3 text-xs font-bold text-amber-700 bg-amber-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 2: Sedih -->
+                <div onclick="openEmotionModal('sedih')" class="bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-sky-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😢
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-sky-900">Sedih</h3>
+                    <p class="text-xs text-sky-700 mt-1">Saat kehilangan atau kesulitan terjadi</p>
+                    <span class="mt-3 text-xs font-bold text-sky-700 bg-sky-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 3: Marah -->
+                <div onclick="openEmotionModal('marah')" class="bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-rose-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😡
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-rose-900">Marah / Kesal</h3>
+                    <p class="text-xs text-rose-700 mt-1">Saat merasa diperlakukan tidak adil</p>
+                    <span class="mt-3 text-xs font-bold text-rose-700 bg-rose-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 4: Takut -->
+                <div onclick="openEmotionModal('takut')" class="bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-purple-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😰
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-purple-900">Takut / Cemas</h3>
+                    <p class="text-xs text-purple-700 mt-1">Saat menghadapi hal asing/ancaman</p>
+                    <span class="mt-3 text-xs font-bold text-purple-700 bg-purple-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 5: Kecewa -->
+                <div onclick="openEmotionModal('kecewa')" class="bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-indigo-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😞
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-indigo-900">Kecewa</h3>
+                    <p class="text-xs text-indigo-700 mt-1">Saat harapan tak sesuai kenyataan</p>
+                    <span class="mt-3 text-xs font-bold text-indigo-700 bg-indigo-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 6: Bangga -->
+                <div onclick="openEmotionModal('bangga')" class="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-emerald-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😎
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-emerald-900">Bangga</h3>
+                    <p class="text-xs text-emerald-700 mt-1">Saat berhasil berusaha sebaik mungkin</p>
+                    <span class="mt-3 text-xs font-bold text-emerald-700 bg-emerald-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 7: Bosan -->
+                <div onclick="openEmotionModal('bosan')" class="bg-teal-50 hover:bg-teal-100 border-2 border-teal-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-teal-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        🥱
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-teal-900">Bosan / Jenuh</h3>
+                    <p class="text-xs text-teal-700 mt-1">Saat tidak ada kegiatan menarik</p>
+                    <span class="mt-3 text-xs font-bold text-teal-700 bg-teal-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+
+                <!-- Card 8: Terkejut -->
+                <div onclick="openEmotionModal('terkejut')" class="bg-pink-50 hover:bg-pink-100 border-2 border-pink-300 rounded-3xl p-5 text-center cursor-pointer touch-btn shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between group">
+                    <div class="w-20 h-20 bg-pink-200 rounded-full flex items-center justify-center text-4xl mb-3 group-hover:scale-110 transition-transform">
+                        😲
+                    </div>
+                    <h3 class="font-fredoka text-lg font-bold text-pink-900">Terkejut / Kaget</h3>
+                    <p class="text-xs text-pink-700 mt-1">Saat ada hal tak terduga terjadi</p>
+                    <span class="mt-3 text-xs font-bold text-pink-700 bg-pink-200/70 px-3 py-1 rounded-full">Tekan Detail <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: CEK PERASAAN SISWA HARI INI (PID STASIUN) ================= -->
+        <section id="tab-checkin" class="tab-content hidden space-y-8">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Stasiun Interaktif PID Kelas</span>
+                    <h2 class="font-fredoka text-2xl lg:text-3xl font-bold mt-2">Cek Perasaan Siswa Hari Ini ✨</h2>
+                    <p class="text-white/90 text-sm mt-1">Maju ke depan layar PID: ketik namamu, pilih emoticon perasaanmu, dan dapatkan kata-kata inspiratif!</p>
+                </div>
+                <div class="absolute -right-6 -bottom-6 text-white/10 text-9xl pointer-events-none font-fredoka">
+                    😊
+                </div>
+            </div>
+
+            <!-- Student Check-in Interaction Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Input & Selected State Column (Left) -->
+                <div class="lg:col-span-4 bg-white rounded-3xl p-6 border-2 border-slate-200 shadow-sm space-y-5">
+                    <div class="space-y-2">
+                        <label class="block font-fredoka text-base text-slate-800 font-bold flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-brand-coral text-white flex items-center justify-center text-xs">1</span>
+                            Tulis Nama Siswa:
+                        </label>
+                        <input type="text" id="studentNameInput" 
+                               placeholder="Ketik namamu di sini..." 
+                               class="w-full bg-slate-50 border-2 border-slate-300 focus:border-brand-teal rounded-2xl px-4 py-3.5 text-slate-800 font-bold text-lg focus:outline-none transition-colors">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block font-fredoka text-base text-slate-800 font-bold flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-brand-teal text-white flex items-center justify-center text-xs">2</span>
+                            Pilih Emoticon Di Samping 👉
+                        </label>
+                        <div id="selectedEmoPreview" class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center min-h-[120px] flex flex-col items-center justify-center">
+                            <span class="text-slate-400 text-xs italic">Belum ada emoticon dipilih</span>
+                        </div>
+                    </div>
+
+                    <button onclick="saveStudentCheckin()" id="btnSaveCheckin" disabled 
+                            class="w-full py-4 bg-slate-300 text-slate-500 font-fredoka font-bold rounded-2xl shadow cursor-not-allowed touch-btn text-base flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan & Lanjut Siswa Berikutnya
+                    </button>
+                </div>
+
+                <!-- Scattered Interactive Emoticon Cloud (Right) -->
+                <div class="lg:col-span-8 bg-amber-50/80 border-2 border-amber-300 rounded-3xl p-6 relative min-h-[440px] flex flex-col justify-between shadow-inner">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-fredoka text-sm font-bold text-amber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-pointer text-amber-500"></i> Tekan Emoticon Perasaanmu:
+                        </span>
+                        <span class="text-xs text-amber-700 bg-amber-200/80 px-3 py-1 rounded-full font-bold">
+                            12 Nuansa Perasaan
+                        </span>
+                    </div>
+
+                    <!-- Dynamic Floating Emoticons Grid -->
+                    <div id="emoticonCloud" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 my-auto py-2">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="text-center text-xs text-amber-800 mt-4 font-medium">
+                        💡 *Tip Guru: Semua perasaan boleh dirasakan. Dorong siswa jujur mengutarakan perasaannya.*
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Feeling Board (Sticker Wall) -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-fredoka text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-user text-brand-teal"></i> Papan Perasaan <span id="displayClassNameBoard" class="text-brand-coral">Kelas 4B - Ceria</span> Hari Ini
+                        </h3>
+                        <p class="text-xs text-slate-500">Daftar siswa yang telah melakukan cek perasaan di PID.</p>
+                    </div>
+                    <button onclick="clearClassBoard()" class="text-xs text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 touch-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Papan Perasaan
+                    </button>
+                </div>
+
+                <!-- Dynamic Badges -->
+                <div id="studentBoardList" class="flex flex-wrap gap-3 min-h-[90px] p-3 bg-slate-50 rounded-2xl border border-slate-200 items-center justify-start">
+                    <!-- Badges populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: GAME TARIK TAMBANG EMOSI (2 TIM SPLIT-SCREEN) ================= -->
+        <section id="tab-game" class="tab-content hidden space-y-6">
+            
+            <!-- Game Arena Header & Tug Rope Visual Canvas -->
+            <div class="bg-slate-900 rounded-3xl p-5 lg:p-6 text-white shadow-xl space-y-4 relative overflow-hidden border border-slate-800">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-fredoka font-bold">
+                    <!-- Left Team Score -->
+                    <div class="flex items-center gap-2 text-sky-400 bg-sky-950/90 px-4 py-2 rounded-2xl border border-sky-800">
+                        <i class="fa-solid fa-sun text-amber-400"></i> <span id="teamNameLeftDisplay">TIM KIRI (BIRU)</span>: <span id="scoreLeft" class="text-xl text-white">0</span> Poin
+                    </div>
+                    <!-- Title -->
+                    <div class="text-amber-400 text-xs sm:text-base tracking-widest uppercase font-black flex items-center gap-1">
+                        ⚔️ TARIK TAMBANG EMOSI ⚔️
+                    </div>
+                    <!-- Right Team Score -->
+                    <div class="flex items-center gap-2 text-orange-400 bg-orange-950/90 px-4 py-2 rounded-2xl border border-orange-800">
+                        <span id="scoreRight" class="text-xl text-white">0</span> Poin : <span id="teamNameRightDisplay">TIM KANAN (ORANYE)</span> <i class="fa-solid fa-rainbow text-pink-400"></i>
+                    </div>
+                </div>
+
+                <!-- Tug of War Visual Rope Component -->
+                <div class="relative bg-slate-800 rounded-2xl p-5 border border-slate-700 overflow-hidden min-h-[120px] flex items-center justify-center">
+                    <!-- Left Team Mascot -->
+                    <div id="mascotLeft" class="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-1 text-3xl transition-transform duration-300">
+                        🦁💪
+                    </div>
+
+                    <!-- Main Rope Line -->
+                    <div class="w-full max-w-2xl relative flex items-center justify-center">
+                        <div class="w-full h-4 bg-amber-700 rounded-full border-2 border-amber-950 relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:8px_8px]"></div>
+                        </div>
+
+                        <!-- Center Neutral Line -->
+                        <div class="absolute top-1/2 -translate-y-1/2 w-0.5 h-12 bg-slate-400 border-dashed border-l border-white"></div>
+
+                        <!-- Moving Red Ribbon Indicator -->
+                        <div id="tugRibbon" class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 transition-all duration-500 ease-out flex flex-col items-center">
+                            <div class="w-7 h-7 bg-amber-400 border-2 border-white rounded-full flex items-center justify-center text-xs shadow-lg animate-bounce">
+                                🎀
+                            </div>
+                            <div class="w-1.5 h-6 bg-red-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Team Mascot -->
+                    <div id="mascotRight" class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 text-3xl transition-transform duration-300">
+                        🐯💪
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split Screen Gameplay Area (Left Side vs Right Side) -->
+            <div id="gamePlayArea" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- LEFT TEAM PLAY AREA -->
+                <div class="bg-sky-50/90 border-2 border-sky-300 rounded-3xl p-5 lg:p-6 flex flex-col justify-between shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-sky-200 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-sky-500"></span>
+                            <input type="text" id="inputTeamLeft" value="Tim Kiri (Biru)" oninput="updateTeamNames()" 
+                                   class="font-fredoka text-lg font-bold text-sky-900 bg-transparent border-b border-sky-300 focus:outline-none w-36">
+                        </div>
+                        <span id="progressLeft" class="text-xs font-bold text-sky-800 bg-sky-200 px-3 py-1 rounded-full">Soal 1</span>
+                    </div>
+
+                    <!-- Left Team Question -->
+                    <div id="qContainerLeft" class="space-y-4 my-auto">
+                        <h4 id="qTextLeft" class="font-fredoka text-base sm:text-lg text-slate-800 leading-snug min-h-[64px]">
+                            Memuat pertanyaan...
+                        </h4>
+                        <div id="optionsLeft" class="grid grid-cols-1 gap-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div id="feedbackLeft" class="min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl"></div>
+                </div>
+
+                <!-- RIGHT TEAM PLAY AREA -->
+                <div class="bg-orange-50/90 border-2 border-orange-300 rounded-3xl p-5 lg:p-6 flex flex-col justify-between shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-orange-200 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-orange-500"></span>
+                            <input type="text" id="inputTeamRight" value="Tim Kanan (Oranye)" oninput="updateTeamNames()" 
+                                   class="font-fredoka text-lg font-bold text-orange-900 bg-transparent border-b border-orange-300 focus:outline-none w-40">
+                        </div>
+                        <span id="progressRight" class="text-xs font-bold text-orange-800 bg-orange-200 px-3 py-1 rounded-full">Soal 1</span>
+                    </div>
+
+                    <!-- Right Team Question -->
+                    <div id="qContainerRight" class="space-y-4 my-auto">
+                        <h4 id="qTextRight" class="font-fredoka text-base sm:text-lg text-slate-800 leading-snug min-h-[64px]">
+                            Memuat pertanyaan...
+                        </h4>
+                        <div id="optionsRight" class="grid grid-cols-1 gap-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div id="feedbackRight" class="min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl"></div>
+                </div>
+            </div>
+
+            <!-- Game End Screen Modal / Appreciation Banner -->
+            <div id="gameEndCard" class="hidden bg-white border-2 border-amber-400 rounded-3xl p-8 text-center space-y-6 shadow-2xl">
+                <div id="winnerBadge" class="text-7xl animate-bounce">🏆</div>
+                <div class="space-y-2">
+                    <h3 id="winnerText" class="font-fredoka text-3xl font-bold text-slate-800">Tim Kiri Menang!</h3>
+                    <p id="winnerSubText" class="text-slate-600 max-w-lg mx-auto text-sm sm:text-base">
+                        Kerja tim yang sangat luar biasa dalam mengenali dan mengelola emosi!
+                    </p>
+                </div>
+
+                <!-- Appreciation Cards for Winner & Runner-up -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-1">
+                        <div class="font-fredoka font-bold text-amber-950 text-sm flex items-center gap-2">
+                            🌟 Apresiasi Tim Pemenang:
+                        </div>
+                        <p class="text-xs text-amber-800">Selamat! Kecepatan dan kekompakan kalian membuktikan pemahaman emosi yang sangat hebat!</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-300 rounded-2xl p-4 space-y-1">
+                        <div class="font-fredoka font-bold text-blue-950 text-sm flex items-center gap-2">
+                            💖 Motivasi Tim Harapan:
+                        </div>
+                        <p class="text-xs text-blue-800">Usaha kalian pantas diacungi dua jempol! Mengelola emosi adalah proses belajar bersama. Kalian berdua adalah juara sejati!</p>
+                    </div>
+                </div>
+
+                <button onclick="restartTugGame()" class="px-8 py-3.5 bg-gradient-to-r from-brand-coral to-amber-500 text-white font-fredoka font-bold rounded-2xl shadow-lg hover:shadow-xl touch-btn text-base inline-flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Mainkan Lagi Bersama
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: PENGANTAR TURNING RED & TEKNIK NAPAS ================= -->
+        <section id="tab-breathing" class="tab-content hidden space-y-8">
+            
+            <!-- Turning Red Movie Intro Card with Custom Photo Upload Slot -->
+            <div class="bg-gradient-to-r from-red-500 via-rose-500 to-amber-500 rounded-3xl p-6 lg:p-8 text-white shadow-lg space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Teacher Photo Upload & Preview Container (Left) -->
+                    <div class="lg:col-span-5 bg-white/10 rounded-2xl p-4 border border-white/30 flex flex-col items-center text-center space-y-3">
+                        <div id="turningRedPhotoFrame" class="w-full h-48 sm:h-56 bg-slate-900/30 rounded-xl border-2 border-dashed border-white/40 flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- Default Fallback Image/SVG -->
+                            <div id="turningRedDefaultView" class="flex flex-col items-center p-4">
+                                <span class="text-6xl mb-2 animate-bounce-soft">🐼✨</span>
+                                <span class="font-fredoka text-sm font-bold">Foto Film Turning Red</span>
+                                <span class="text-[11px] text-white/70">Tekan tombol di bawah untuk unggah foto</span>
+                            </div>
+                            <!-- Uploaded Image Display -->
+                            <img id="turningRedPreviewImg" class="hidden w-full h-full object-cover rounded-xl" alt="Turning Red Photo">
+                        </div>
+
+                        <!-- Upload File Input Button -->
+                        <div class="flex items-center gap-2 w-full">
+                            <label for="turningRedUpload" class="flex-1 py-2.5 px-3 bg-white text-rose-600 font-fredoka font-bold rounded-xl text-xs shadow cursor-pointer hover:bg-amber-50 text-center touch-btn flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Foto Film Turning Red
+                            </label>
+                            <input type="file" id="turningRedUpload" accept="image/*" class="hidden" onchange="handleTurningRedPhotoUpload(event)">
+                        </div>
+                    </div>
+
+                    <!-- Story Narration for Teacher (Right) -->
+                    <div class="lg:col-span-7 space-y-3">
+                        <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/30">Pengantar Regulasi Diri</span>
+                        <h3 class="font-fredoka text-2xl lg:text-3xl font-bold">Saat Emosiku Membesar Seperti Red Panda!</h3>
+                        <p class="text-white/90 text-sm leading-relaxed">
+                            Ingat kisah <b>Mei Lee dalam film Turning Red</b>? Ketika perasaan marah, cemas, atau kewalan datang berhembus kuat, tubuh Mei Lee mendadak berubah menjadi <b>Red Panda raksasa</b> yang besar dan panik!
+                        </p>
+                        <p class="text-white/90 text-sm leading-relaxed">
+                            Namun saat Mei Lee belajar menenangkan pikiran, <b>menarik napas perlahan</b>, dan memeluk emosinya, ia bisa kembali ke wujud asalnya! Sekarang, mari ikuti arahan guru untuk berlatih teknik pernapasan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breathing Balloon Interactive Simulator -->
+            <div class="bg-white rounded-3xl p-6 lg:p-8 border-2 border-slate-200 shadow-sm text-center space-y-6">
+                <div class="max-w-md mx-auto space-y-2">
+                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Latihan Napas Balon</span>
+                    <h3 class="font-fredoka text-2xl font-bold text-slate-800">Dengarkan & Ikuti Napasnya 🎈</h3>
+                    <p class="text-slate-500 text-xs sm:text-sm">Tarik napas saat balon membesar, tahan sejenak, dan hembuskan saat balon mengecil. (6 Putaran)</p>
+                </div>
+
+                <!-- Balloon Circle Component -->
+                <div class="relative py-6 flex flex-col items-center justify-center min-h-[280px]">
+                    <div id="breathBalloon" class="w-36 h-36 bg-gradient-to-tr from-sky-400 via-teal-300 to-indigo-300 rounded-full shadow-2xl flex items-center justify-center text-white font-fredoka text-xl font-bold transition-all duration-[4000ms] ease-in-out border-4 border-white">
+                        <span id="breathText">Siap?</span>
+                    </div>
+
+                    <!-- 6 Cycle Tracker Dots -->
+                    <div id="breathCycleTracker" class="flex gap-2 mt-8">
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="toggleBreathingSession()" id="btnStartBreathing" class="px-8 py-3.5 bg-brand-teal text-white font-fredoka font-bold rounded-2xl shadow-md hover:shadow-lg touch-btn text-base flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Mulai Napas Balon
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4-Step Self Regulation Cards -->
+            <div class="space-y-4">
+                <h3 class="font-fredoka text-xl font-bold text-slate-800 text-center">4 Langkah Kendali Diri Saat Emosimu Naik:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center space-y-2">
+                        <div class="w-10 h-10 bg-rose-500 text-white font-fredoka font-bold rounded-xl flex items-center justify-center mx-auto text-lg">1</div>
+                        <h4 class="font-fredoka font-bold text-rose-950">STOP</h4>
+                        <p class="text-xs text-rose-800">Hentikan tindakan sejenak. Berhenti berlari atau melempar barang.</p>
+                    </div>
+
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center space-y-2">
+                        <div class="w-10 h-10 bg-sky-500 text-white font-fredoka font-bold rounded-xl flex items-center justify-center mx-auto text-lg">2</div>
+                        <h4 class="font-fredoka font-bold text-sky-950">NAPAS</h4>
+                        <p class="text-xs text-sky-800">Tarik napas dalam lewat hidung, hembuskan perlahan lewat mulut.</p>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center space-y-2">
+                        <div class="w-10 h-10 bg-amber-500 text-white font-fredoka font-bold rounded-xl flex items-center justify-center mx-auto text-lg">3</div>
+                        <h4 class="font-fredoka font-bold text-amber-950">PILIH</h4>
+                        <p class="text-xs text-amber-800">Pilih tindakan aman: minum air, menggambar, atau peluk diri sendiri.</p>
+                    </div>
+
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center space-y-2">
+                        <div class="w-10 h-10 bg-emerald-500 text-white font-fredoka font-bold rounded-xl flex items-center justify-center mx-auto text-lg">4</div>
+                        <h4 class="font-fredoka font-bold text-emerald-950">UNGKAPKAN</h4>
+                        <p class="text-xs text-emerald-800">Bicarakan perasaanmu dengan santun kepada teman atau guru.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: BUTTERFLY HUG & REFLEKSI PIANO ================= -->
+        <section id="tab-butterfly" class="tab-content hidden space-y-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Butterfly Hug Animated Visual (Left) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 lg:p-8 border-2 border-slate-200 shadow-sm space-y-6">
+                    <div class="text-center lg:text-left">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Teknik Menenangkan Diri</span>
+                        <h2 class="font-fredoka text-2xl lg:text-3xl font-bold text-slate-800 mt-2">Butterfly Hug: Peluk Dirimu Sendiri 🦋</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Setelah napas tenang, silangkan tangan di dada dan tepuk bahumu bergantian.</p>
+                    </div>
+
+                    <!-- Vector Graphic Character with Shoulder Tapping Animation -->
+                    <div class="bg-purple-50/90 rounded-3xl p-6 border-2 border-purple-200 flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[230px]">
+                        <div id="butterflyCharacter" class="w-36 h-36 relative flex items-center justify-center">
+                            <!-- SVG Hug Character Animation -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full text-purple-600">
+                                <circle cx="50" cy="30" r="14" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="3"/>
+                                <path d="M 44 28 Q 46 32 48 28" stroke="#6D28D9" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M 52 28 Q 54 32 56 28" stroke="#6D28D9" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M 46 36 Q 50 39 54 36" stroke="#6D28D9" stroke-width="2" fill="none"/>
+                                <path d="M 32 75 C 32 50 68 50 68 75 Z" fill="#C4B5FD" stroke="#8B5CF6" stroke-width="3"/>
+                                <path id="leftArmWing" d="M 28 52 Q 50 45 62 56" stroke="#7C3AED" stroke-width="6" stroke-linecap="round" fill="none" class="transition-transform origin-left"/>
+                                <path id="rightArmWing" d="M 72 52 Q 50 45 38 56" stroke="#7C3AED" stroke-width="6" stroke-linecap="round" fill="none" class="transition-transform origin-right"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-bold text-purple-900 mt-2" id="hugInstructionText">Tepuk bahu kiri & kanan bergantian secara pelan (seperti kepakan sayap kupu-kupu)</p>
+                    </div>
+
+                    <!-- 90 Second Timer Control -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-slate-500 uppercase font-bold">Timer Butterfly Hug</span>
+                            <div class="font-fredoka text-3xl font-bold text-purple-700" id="butterflyTimerDisplay">01:30</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="startButterflyHugTimer()" id="btnStartHugTimer" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-fredoka font-bold rounded-xl shadow touch-btn text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mulai 90 Detik
+                            </button>
+                            <button onclick="resetButterflyHugTimer()" class="px-4 py-2.5 bg-slate-200 text-slate-600 font-fredoka font-bold rounded-xl touch-btn text-sm">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Steps Guide -->
+                    <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside font-medium bg-purple-50/50 p-4 rounded-2xl border border-purple-100">
+                        <li>Silangkan kedua tangan di dada, hingga jari menyentuh bahu.</li>
+                        <li>Pejamkan mata dan tarik napas pelan lewat hidung.</li>
+                        <li>Tepuk bahumu bergantian: kiri... kanan... kiri... kanan secara ritmis.</li>
+                        <li>Dengarkan melodi piano refleksi di sebelah kanan.</li>
+                    </ol>
+                </div>
+
+                <!-- Pure Piano Synthesizer Sound Player & Hug Friends Consent (Right) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Synthesizer Piano Only Player Card -->
+                    <div class="bg-gradient-to-tr from-slate-900 to-indigo-950 rounded-3xl p-6 text-white shadow-md space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center text-lg font-bold">
+                                    🎹
+                                </div>
+                                <div>
+                                    <h4 class="font-fredoka text-base font-bold">Suara Refleksi Piano</h4>
+                                    <p class="text-xs text-slate-400">Melodi piano ambient lembut penenang pikiran</p>
+                                </div>
+                            </div>
+                            <span id="pianoStatusBadge" class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">Matikan</span>
+                        </div>
+
+                        <!-- Piano Controls -->
+                        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-3">
+                                <button onclick="togglePianoMusic()" id="btnPlayPiano" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-fredoka font-bold rounded-xl touch-btn text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-play"></i> Putar Piano
+                                </button>
+                                
+                                <div class="flex items-center gap-2 flex-1 max-w-[140px]">
+                                    <i class="fa-solid fa-volume-high text-xs text-slate-400"></i>
+                                    <input type="range" id="pianoVolume" min="0" max="1" step="0.05" value="0.5" oninput="adjustPianoVolume(this.value)" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-slate-700 rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hug Someone / Friends Consent Card -->
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 space-y-4 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🤗</span>
+                            <div>
+                                <h4 class="font-fredoka text-lg font-bold text-amber-950">Peluk Temanmu atau Seseorang</h4>
+                                <p class="text-xs text-amber-800">Setelah memeluk diri sendiri, kamu boleh berbagi pelukan hangat.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-3 border border-amber-200 text-xs text-amber-900 space-y-2">
+                            <p class="font-bold text-rose-600 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-info"></i> Penting (Izin / Consent):
+                            </p>
+                            <p>Minta izin terlebih dahulu dan jangan memaksa. Teman berhak menolak dengan sopan jika tidak nyaman dipeluk.</p>
+                        </div>
+
+                        <!-- Phrase Cards -->
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold text-amber-950 block">Kalimat Ajakan yang Baik:</span>
+                            <div class="grid grid-cols-1 gap-1.5 text-xs text-slate-700">
+                                <div class="bg-white/90 p-2.5 rounded-xl border border-amber-200 font-medium">💬 “Boleh aku memelukmu?”</div>
+                                <div class="bg-white/90 p-2.5 rounded-xl border border-amber-200 font-medium">💬 “Aku di sini untukmu. Kamu tidak sendirian.”</div>
+                                <div class="bg-white/90 p-2.5 rounded-xl border border-amber-200 font-medium">💬 “Perasaanmu boleh dibagi. Kalau dibagi, rasanya jadi lebih ringan.”</div>
+                                <div class="bg-white/90 p-2.5 rounded-xl border border-amber-200 font-medium">💬 “Terima kasih sudah mau berbagi.”</div>
+                            </div>
+                        </div>
+
+                        <!-- Alternatives -->
+                        <div class="pt-2 border-t border-amber-200 flex items-center justify-between text-xs font-bold">
+                            <span class="text-amber-900">Pilihan Alternatif:</span>
+                            <div class="flex gap-2">
+                                <span class="bg-amber-200 text-amber-950 px-3 py-1 rounded-full">🖐️ Tos Jari</span>
+                                <span class="bg-purple-200 text-purple-950 px-3 py-1 rounded-full">🫂 Peluk Diri</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span><b>Aku Bisa Mengelola Emosiku</b> &copy; Aplikasi PID Pembelajaran Sosial-Emosional.</span>
+            <span class="text-slate-400">Direkomendasikan Durasi Kegiatan: 20-30 Menit</span>
+        </div>
+    </footer>
+
+    <!-- EMOTION DETAIL MODAL -->
+    <div id="emotionModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
+            <button onclick="closeEmotionModal()" class="absolute top-4 right-4 w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 font-bold">
+                ✕
+            </button>
+            <div id="modalHeader" class="flex items-center gap-4"></div>
+            <div id="modalBody" class="space-y-3 text-sm text-slate-700"></div>
+            <div class="pt-2">
+                <button onclick="closeEmotionModal()" class="w-full py-3.5 bg-brand-teal text-white font-fredoka font-bold rounded-2xl shadow touch-btn">
+                    Saya Mengerti 👍
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSPIRATIONAL QUOTE MODAL (After Student Selects Emoticon) -->
+    <div id="inspirationModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl relative">
+            <div id="inspireEmoIcon" class="text-6xl animate-bounce">😄</div>
+            <h3 id="inspireTitle" class="font-fredoka text-2xl font-bold text-slate-800">Perasaanmu Sangat Berharga!</h3>
+            <p id="inspireQuote" class="text-sm text-slate-700 leading-relaxed bg-amber-50 border border-amber-200 p-4 rounded-2xl font-medium">
+                Kata-kata inspirasi...
+            </p>
+            <button onclick="closeInspirationModal()" class="w-full py-3.5 bg-gradient-to-r from-brand-coral to-amber-500 text-white font-fredoka font-bold rounded-2xl shadow touch-btn">
+                Lanjutkan ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & WEB AUDIO SYNTHESIZER -->
+    <script>
+        /* ================= GLOBAL AUDIO SYNTHESIZER ================= */
+        let audioCtx = null;
+        let masterGain = null;
+
+        function initAudioEngine() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.5;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSoundEffect(type) {
+            initAudioEngine();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click' || type === 'pop') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } 
+            else if (type === 'chime') {
+                // Happy chord chime
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                    gain.gain.setValueAtTime(0.2, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.6);
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.6);
+                });
+            }
+            else if (type === 'correct') {
+                // Correct ding
+                [587.33, 880.00].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.4);
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.4);
+                });
+            }
+            else if (type === 'wrong') {
+                // Soft buzz
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.setValueAtTime(130, now + 0.1);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+            else if (type === 'applause') {
+                // Simulating celebratory fanfare
+                const notes = [440, 554.37, 659.25, 880];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.3, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 1.2);
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 1.2);
+                });
+            }
+        }
+
+        /* ================= HOME & CLASS SETUP ================= */
+        function saveClassNameHome() {
+            const inputVal = document.getElementById('inputClassHome').value.trim() || 'Kelas Hari Ini';
+            document.getElementById('activeClassBanner').innerText = inputVal;
+            document.getElementById('displayClassNameBoard').innerText = inputVal;
+            playSoundEffect('chime');
+        }
+
+        /* ================= EMOTION DETAILS MODAL (SECTION 2) ================= */
+        const emotionDetails = {
+            senang: {
+                title: "Senang / Gembira 😄",
+                color: "bg-amber-100 text-amber-900",
+                description: "Emosi senang hadir ketika kita mengalami kejadian menyenangkan, bermain bersama teman, atau berhasil mencoba hal baru.",
+                bodySigns: "Dada terasa hangat, senyum mengembang, energi meluap gembira.",
+                action: "Bagikan kebahagiaan dan senyumanmu ke orang sekitar!"
+            },
+            sedih: {
+                title: "Sedih 😢",
+                color: "bg-sky-100 text-sky-900",
+                description: "Sedih adalah emosi wajar saat kita mengalami kehilangan, kesepian, atau kekecewaan.",
+                bodySigns: "Mata berkaca-kaca/menangis, dada terasa berat, tubuh lunglai.",
+                action: "Menangis itu wajar. Ceritakan perasaanmu pada guru atau teman dekat."
+            },
+            marah: {
+                title: "Marah / Kesal 😡",
+                color: "bg-rose-100 text-rose-900",
+                description: "Marah muncul ketika merasa diperlakukan tak adil atau ada yang mengganggu kenyamanan.",
+                bodySigns: "Jantung berdetak cepat, tangan mengepal, wajah memerah.",
+                action: "Ingat rumus STOP! Tarik napas dalam dan biara tenang tanpa menyakiti."
+            },
+            takut: {
+                title: "Takut / Cemas 😰",
+                color: "bg-purple-100 text-purple-900",
+                description: "Takut adalah alarm alami tubuh untuk melindungi kita dari bahaya atau ketidakpastian.",
+                bodySigns: "Perut mulas, telapak tangan berkeringat, napas pendek.",
+                action: "Pegang tangan guru/teman dan ingatkan diri bahwa kamu aman."
+            },
+            kecewa: {
+                title: "Kecewa 😞",
+                color: "bg-indigo-100 text-indigo-900",
+                description: "Kecewa hadir saat hasil yang kita dapat tidak sesuai dengan harapan semula.",
+                bodySigns: "Bahu terkulai, helaan napas panjang, pikiran lunglai.",
+                action: "Terima perasaan ini sejenak. Kesempatan mencoba lagi selalu ada besok!"
+            },
+            bangga: {
+                title: "Bangga 😎",
+                color: "bg-emerald-100 text-emerald-900",
+                description: "Bangga adalah rasa puas atas usaha keras dan kebaikan yang berhasil kamu lakukan.",
+                bodySigns: "Dada tegap, wajah berseri, senyum percaya diri.",
+                action: "Apresiasi dirimu sendiri tanpa merendahkan orang lain."
+            },
+            bosan: {
+                title: "Bosan / Jenuh 🥱",
+                color: "bg-teal-100 text-teal-900",
+                description: "Bosan terjadi saat pikiran kita kurang mendapatkan stimulasi menarik.",
+                bodySigns: "Sering menguap, sulit fokus, menyandarkan kepala.",
+                action: "Lakukan peregangan tubuh, minum air, atau cari aktivitas baru!"
+            },
+            terkejut: {
+                title: "Terkejut / Kaget 😲",
+                color: "bg-pink-100 text-pink-900",
+                description: "Terkejut muncul secara tiba-tiba ketika ada hal tak terduga yang terjadi seketika.",
+                bodySigns: "Mata terbuka lebar, mulut terbuka, jantung berdetak kencang sekejap.",
+                action: "Tarik napas panjang untuk mengembalikan fokus pikiranmu."
+            }
+        };
+
+        function openEmotionModal(key) {
+            playSoundEffect('pop');
+            const data = emotionDetails[key];
+            if (!data) return;
+
+            document.getElementById('modalHeader').innerHTML = `
+                <div class="px-4 py-2 rounded-2xl font-fredoka text-xl font-bold ${data.color}">
+                    ${data.title}
+                </div>
+            `;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <b class="text-slate-800">Apa itu emosi ini?</b>
+                    <p class="mt-0.5 text-xs text-slate-600">${data.description}</p>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <b class="text-slate-800">Tanda di Tubuh:</b>
+                    <p class="mt-0.5 text-xs text-slate-600">${data.bodySigns}</p>
+                </div>
+                <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                    <b class="text-emerald-950">Cara Sehat Menyikapi:</b>
+                    <p class="mt-0.5 text-xs text-emerald-800">${data.action}</p>
+                </div>
+            `;
+            document.getElementById('emotionModal').classList.remove('hidden');
+        }
+
+        function closeEmotionModal() {
+            playSoundEffect('click');
+            document.getElementById('emotionModal').classList.add('hidden');
+        }
+
+        /* ================= SCATTERED EMOTICONS & CHECK-IN (SECTION 3) ================= */
+        const emoticonsData = [
+            { icon: "😄", label: "Sangat Senang", quote: "Energi positifmu luar biasa! Tularkan kebaikan dan senyumanmu ke teman-teman kelas hari ini ya!" },
+            { icon: "🤩", label: "Semangat", quote: "Semangatmu membara! Kamu siap menaklukkan hal-hal baru dan seru hari ini!" },
+            { icon: "😌", label: "Tenang", quote: "Ketenangan adalah kekuatan super. Pikiran yang jernih membuatmu nyaman belajar!" },
+            { icon: "😐", label: "Biasa Aja", quote: "Tidak apa-apa merasa biasa saja. Setiap momen adalah kesempatan baru!" },
+            { icon: "😕", label: "Bingung", quote: "Merasa bingung tanda otakmu sedang belajar hal baru! Jangan ragu bertanya pada guru." },
+            { icon: "😰", label: "Cemas", quote: "Perasaan cemasmu valid. Tarik napas pelan... Kamu aman dan hebat di kelas ini!" },
+            { icon: "😢", label: "Sedih", quote: "Sedih itu wajar. Kamu tidak sendiri, kita semua ada untuk mendukungmu." },
+            { icon: "😡", label: "Marah", quote: "Marah itu emosi wajar. Terima kasih sudah jujur! Mari kita amankan napas sejenak." },
+            { icon: "😤", label: "Kesal", quote: "Rasa kesal bisa diringankan dengan bercerita atau meluapkan lewat napas panjang." },
+            { icon: "🥱", label: "Lelah", quote: "Tubuhmu butuh istirahat sejenak. Regangkan badan dan minum air putih ya!" },
+            { icon: "😎", label: "Bangga", quote: "Kamu pantas bangga atas usahamu! Pertahankan kerja keras positifmu!" },
+            { icon: "🥺", label: "Terharu", quote: "Hati yang peka adalah kebaikan indah. Hargai setiap momen kebersamaan ini." }
+        ];
+
+        let selectedEmotionData = null;
+        let classFeelingList = [];
+
+        function renderEmoticonCloud() {
+            const container = document.getElementById('emoticonCloud');
+            container.innerHTML = '';
+            emoticonsData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `p-3 bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl flex flex-col items-center justify-center gap-1 shadow-sm touch-btn transition-transform animate-float-slow hover:scale-105`;
+                btn.style.animationDelay = `${(index % 4) * 0.4}s`;
+                btn.onclick = () => selectEmoticon(item);
+                btn.innerHTML = `
+                    <span class="text-3xl sm:text-4xl pointer-events-none">${item.icon}</span>
+                    <span class="text-[11px] font-fredoka font-bold text-slate-700 pointer-events-none">${item.label}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectEmoticon(item) {
+            playSoundEffect('pop');
+            selectedEmotionData = item;
+            const preview = document.getElementById('selectedEmoPreview');
+            preview.className = "bg-amber-100/90 border-2 border-amber-400 rounded-2xl p-4 text-center flex flex-col items-center justify-center animate-bounce-soft";
+            preview.innerHTML = `
+                <span class="text-4xl">${item.icon}</span>
+                <span class="font-fredoka font-bold text-amber-950 text-sm mt-1">${item.label}</span>
+            `;
+
+            checkCheckinValidation();
+
+            // Show Inspirational Modal
+            document.getElementById('inspireEmoIcon').innerText = item.icon;
+            document.getElementById('inspireTitle').innerText = `Perasaan: ${item.label}`;
+            document.getElementById('inspireQuote').innerText = item.quote;
+            document.getElementById('inspirationModal').classList.remove('hidden');
+        }
+
+        function closeInspirationModal() {
+            playSoundEffect('click');
+            document.getElementById('inspirationModal').classList.add('hidden');
+        }
+
+        function checkCheckinValidation() {
+            const name = document.getElementById('studentNameInput').value.trim();
+            const btn = document.getElementById('btnSaveCheckin');
+            if (name.length > 0 && selectedEmotionData) {
+                btn.disabled = false;
+                btn.className = "w-full py-4 bg-gradient-to-r from-brand-coral to-amber-500 text-white font-fredoka font-bold rounded-2xl shadow-lg touch-btn text-base flex items-center justify-center gap-2 cursor-pointer";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-4 bg-slate-300 text-slate-500 font-fredoka font-bold rounded-2xl shadow cursor-not-allowed touch-btn text-base flex items-center justify-center gap-2 transition-all";
+            }
+        }
+
+        document.getElementById('studentNameInput').addEventListener('input', checkCheckinValidation);
+
+        function saveStudentCheckin() {
+            const nameInput = document.getElementById('studentNameInput');
+            const name = nameInput.value.trim();
+            if (!name || !selectedEmotionData) return;
+
+            playSoundEffect('chime');
+
+            classFeelingList.push({
+                name: name,
+                icon: selectedEmotionData.icon,
+                label: selectedEmotionData.label
+            });
+
+            renderStudentBoard();
+
+            // Reset Input for next student
+            nameInput.value = '';
+            selectedEmotionData = null;
+            document.getElementById('selectedEmoPreview').className = "bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center min-h-[120px] flex flex-col items-center justify-center";
+            document.getElementById('selectedEmoPreview').innerHTML = `<span class="text-slate-400 text-xs italic">Belum ada emoticon dipilih</span>`;
+            checkCheckinValidation();
+        }
+
+        function renderStudentBoard() {
+            const container = document.getElementById('studentBoardList');
+            if (classFeelingList.length === 0) {
+                container.innerHTML = `<span class="text-slate-400 text-xs italic mx-auto">Belum ada data siswa. Silakan masukkan nama dan pilih emoticon di atas!</span>`;
+                return;
+            }
+            container.innerHTML = '';
+            classFeelingList.forEach((item) => {
+                const badge = document.createElement('div');
+                badge.className = "bg-white border border-slate-200 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 shadow-sm animate-bounce-soft";
+                badge.innerHTML = `
+                    <span class="text-2xl">${item.icon}</span>
+                    <div class="leading-tight">
+                        <div class="font-fredoka text-xs font-bold text-slate-800">${item.name}</div>
+                        <div class="text-[10px] text-slate-500 font-semibold">${item.label}</div>
+                    </div>
+                `;
+                container.appendChild(badge);
+            });
+        }
+
+        function clearClassBoard() {
+            playSoundEffect('click');
+            classFeelingList = [];
+            renderStudentBoard();
+        }
+
+        /* ================= GAME TARIK TAMBANG 2 TIM (SECTION 4) ================= */
+        const tugQuestions = [
+            { q: "Apa yang paling tepat dilakukan saat merasa sangat marah pada teman?", opts: ["A. Memukul atau menendang", "B. Tarik napas & bicara tenang", "C. Melempar tempat pensil", "D. Berteriak kasar"], ans: 1 },
+            { q: "Mengapa menangis itu tidak apa-apa saat merasa sedih?", opts: ["A. Tanda anak penakut", "B. Cara alami tubuh melepaskan emosi", "C. Supaya dimanja guru", "D. Agar kelas menjadi ramai"], ans: 1 },
+            { q: "Saat temanmu menangis karena nilai ujiannya kurang baik, sikap empati adalah...", opts: ["A. Menertawakannya", "B. Mendampingi & memberi semangat", "C. Pura-pura tidak melihat", "D. Menyalahkannya"], ans: 1 },
+            { q: "Teknik pernapasan manakah yang paling baik untuk menenangkan rasa cemas?", opts: ["A. Menahan napas sangat lama", "B. Bernapas sangat cepat", "C. Tarik napas dalam lewat hidung, hembuskan pelan", "D. Bernapas terengah-engah"], ans: 2 },
+            { q: "Jika lukisan yang kamu buat tidak sengaja tertekan cat hingga rusak, tindakan bijak adalah...", opts: ["A. Merusak seluruh kertas", "B. Tarik napas & mencoba mewarnai kembali", "C. Marah pada teman sekelompok", "D. Menangis guling-guling"], ans: 1 },
+            { q: "Reaksi fisik tubuh yang sering terjadi saat seseorang merasa gugup atau cemas adalah...", opts: ["A. Tidur nyenyak", "B. Jantung berdetak lebih cepat & tangan berkeringat", "C. Rasa mengantuk berat", "D. Tertawa tanpa henti"], ans: 1 },
+            { q: "Kalimat positif yang baik diucapkan saat teman merasa tidak percaya diri adalah...", opts: ["A. 'Kamu memang tidak bisa'", "B. 'Tenang, kamu sudah berusaha & aku mendukungmu'", "C. 'Kamu payah sekali'", "D. 'Bukan urusanku'"], ans: 1 },
+            { q: "Mengapa penting bagi kita untuk mengenali nama emosi yang dirasakan?", opts: ["A. Agar kita tahu cara mengelolanya dengan baik", "B. Agar dipuji paling pintar", "C. Agar bisa menyalahkan orang lain", "D. Tidak ada manfaatnya"], ans: 0 },
+            { q: "Saat berhasil menyelesaikan tugas kelompok dengan kompak, emosi apa yang hadir?", opts: ["A. Bangga & Senang", "B. Marah & Kesal", "C. Kecewa & Sedih", "D. Takut"], ans: 0 },
+            { q: "Apa maksud utama dari prinsip 'Semua emosi boleh, perilakunya yang kita pilih'?", opts: ["A. Bebas memukul saat marah", "B. Emosi itu alami, tapi cara bertindak harus tetap baik", "C. Kita tidak boleh merasa marah", "D. Harus selalu berpura-pura bahagia"], ans: 1 },
+            { q: "Saat tubuh merasa lelah dan kewalahan, tindakan regulasi diri yang sehat adalah...", opts: ["A. Minum air putih & istirahat sejenak", "B. Melempar buku sekolah", "C. Marah pada orang rumah", "D. Berhenti sekolah"], ans: 0 },
+            { q: "Jika teman menolak saat hendak dipeluk karena merasa tidak nyaman, kita harus...", opts: ["A. Memaksanya memeluk", "B. Menghormati keputusannya & menawarkan tos jari", "C. Marah padanya", "D. Mengejeknya"], ans: 1 },
+            { q: "Manfaat utama dari latihan Butterfly Hug (peluk diri sendiri) adalah...", opts: ["A. Membantu menenangkan pikiran & meredakan emosi emosional", "B. Membuat kenyang", "C. Menghilangkan rasa lapar", "D. Memperkuat otot lengan"], ans: 0 },
+            { q: "Ketika adik atau teman merusak mainan kesayanganmu, tindakan yang santun adalah...", opts: ["A. 'Aku kesal mainanku rusak, tolong lebih hati-hati ya'", "B. Memukul tangannya", "C. Merusak mainan milik teman", "D. Berteriak sekerasnya"], ans: 0 },
+            { q: "Mengapa kita harus meminta izin (consent) sebelum memeluk orang lain?", opts: ["A. Menghormati ruang pribadi & kenyamanan orang lain", "B. Hanya formalitas", "C. Agar terlihat gaya", "D. Tidak perlu izin"], ans: 0 },
+            { q: "Apa yang sebaiknya dilakukan jika melihat teman diejek di lingkungan sekolah?", opts: ["A. Menonton saja", "B. Melapor kepada guru & merangkul teman tersebut", "C. Ikut menertawakan", "D. Merekamnya"], ans: 1 },
+            { q: "Saat melihat teman meraih juara pertama perlombaan, sikap emosi sehat adalah...", opts: ["A. Iri dan menuduh curang", "B. Memberikan selamat & menjadikannya motivasi", "C. Diam membenci", "D. Merusak hadiahnya"], ans: 1 },
+            { q: "Langkah pertama pada rumus 'STOP, Napas, Pilih, Ungkapkan' adalah...", opts: ["A. Berhenti sejenak dari tindakan impulsif", "B. Langsung berteriak", "C. Berlari kencang", "D. Menangis keras"], ans: 0 },
+            { q: "Bagaimana hubungan emosi dengan kesehatan tubuh manusia?", opts: ["A. Emosi mempengaruhi detak jantung, pola napas, & ketegangan otot", "B. Emosi tidak ada hubungannya dengan tubuh", "C. Emosi hanya ada di buku cerita", "D. Emosi membuat tubuh kebal virus"], ans: 0 },
+            { q: "Saat kamu merasa kebingungan dengan perasaanmu sendiri, apa yang terbaik dilakukan?", opts: ["A. Bercerita terbuka pada guru/orang tua", "B. Dipendam sendiri", "C. Marah tanpa alasan", "D. Mengurung diri di kamar"], ans: 0 },
+            { q: "Tindakan apa yang baik dilakukan ketika kita merasa kecewa karena kalah bermain game?", opts: ["A. Selamatkan pemenang & jadikan pengalaman", "B. Banting stik game", "C. Menyalahkan aturan main", "D. Menangis meraung"], ans: 0 },
+            { q: "Apa yang terjadi jika emosi marah dipendam terus-menerus tanpa diungkapkan secara sehat?", opts: ["A. Menjadi lelah & bisa meledak di kemudian hari", "B. Tubuh menjadi segar", "C. Hati menjadi gembira", "D. Masalah selesai sendiri"], ans: 0 },
+            { q: "Ketika kamu merasa cemas menghadapi ujian, cara menenangkan diri adalah...", opts: ["A. Tarik napas balon & ucapkan 'Aku sudah belajar'", "B. Sobek kertas ujian", "C. Lari keluar kelas", "D. Menyalahkan guru"], ans: 0 },
+            { q: "Empati artinya adalah...", opts: ["A. Kemampuan memahami & merasakan perasaan orang lain", "B. Menuruti semua keinginan teman", "C. Selalu memberi uang ke teman", "D. Berpura-pura baik"], ans: 0 }
+        ];
+
+        let tugScoreLeft = 0;
+        let tugScoreRight = 0;
+        let qIdxLeft = 0;
+        let qIdxRight = 0;
+        let ropePosition = 0; // -5 (Left win) to +5 (Right win)
+
+        function updateTeamNames() {
+            const leftName = document.getElementById('inputTeamLeft').value || 'Tim Kiri';
+            const rightName = document.getElementById('inputTeamRight').value || 'Tim Kanan';
+            document.getElementById('teamNameLeftDisplay').innerText = leftName;
+            document.getElementById('teamNameRightDisplay').innerText = rightName;
+        }
+
+        function initTugGame() {
+            tugScoreLeft = 0;
+            tugScoreRight = 0;
+            qIdxLeft = 0;
+            qIdxRight = 12; // Start from middle offset for variety
+            ropePosition = 0;
+
+            document.getElementById('scoreLeft').innerText = '0';
+            document.getElementById('scoreRight').innerText = '0';
+            document.getElementById('gameEndCard').classList.add('hidden');
+            document.getElementById('gamePlayArea').classList.remove('hidden');
+
+            updateRopeVisual();
+            renderQuestionLeft();
+            renderQuestionRight();
+        }
+
+        function updateRopeVisual() {
+            const ribbon = document.getElementById('tugRibbon');
+            const offset = ropePosition * 8; // 8% offset
+            ribbon.style.left = `calc(50% + ${offset}%)`;
+
+            // Check Win Condition
+            if (ropePosition <= -5) {
+                endTugGame(document.getElementById('inputTeamLeft').value || 'Tim Kiri (Biru)');
+            } else if (ropePosition >= 5) {
+                endTugGame(document.getElementById('inputTeamRight').value || 'Tim Kanan (Oranye)');
+            }
+        }
+
+        function renderQuestionLeft() {
+            if (qIdxLeft >= tugQuestions.length) qIdxLeft = 0;
+            const q = tugQuestions[qIdxLeft];
+            document.getElementById('progressLeft').innerText = `Soal ${qIdxLeft + 1}`;
+            document.getElementById('qTextLeft').innerText = q.q;
+
+            const optsDiv = document.getElementById('optionsLeft');
+            optsDiv.innerHTML = '';
+            q.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-white hover:bg-sky-100 border border-sky-300 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 touch-btn transition-colors shadow-sm";
+                btn.innerText = opt;
+                btn.onclick = () => answerLeft(idx);
+                optsDiv.appendChild(btn);
+            });
+            document.getElementById('feedbackLeft').innerText = '';
+        }
+
+        function answerLeft(chosenIdx) {
+            const q = tugQuestions[qIdxLeft];
+            const fb = document.getElementById('feedbackLeft');
+
+            if (chosenIdx === q.ans) {
+                playSoundEffect('correct');
+                tugScoreLeft += 1;
+                ropePosition -= 1; // Pull left
+                document.getElementById('scoreLeft').innerText = tugScoreLeft;
+                fb.className = "min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300";
+                fb.innerText = "✨ Benar! Tali tertarik ke Tim Kiri!";
+            } else {
+                playSoundEffect('wrong');
+                fb.className = "min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl bg-rose-100 text-rose-950 border border-rose-300";
+                fb.innerText = "❌ Kurang tepat, ayo coba soal berikutnya!";
+            }
+
+            updateRopeVisual();
+
+            setTimeout(() => {
+                qIdxLeft++;
+                renderQuestionLeft();
+            }, 800);
+        }
+
+        function renderQuestionRight() {
+            if (qIdxRight >= tugQuestions.length) qIdxRight = 0;
+            const q = tugQuestions[qIdxRight];
+            document.getElementById('progressRight').innerText = `Soal ${qIdxRight + 1}`;
+            document.getElementById('qTextRight').innerText = q.q;
+
+            const optsDiv = document.getElementById('optionsRight');
+            optsDiv.innerHTML = '';
+            q.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-white hover:bg-orange-100 border border-orange-300 rounded-2xl text-xs sm:text-sm font-semibold text-slate-800 touch-btn transition-colors shadow-sm";
+                btn.innerText = opt;
+                btn.onclick = () => answerRight(idx);
+                optsDiv.appendChild(btn);
+            });
+            document.getElementById('feedbackRight').innerText = '';
+        }
+
+        function answerRight(chosenIdx) {
+            const q = tugQuestions[qIdxRight];
+            const fb = document.getElementById('feedbackRight');
+
+            if (chosenIdx === q.ans) {
+                playSoundEffect('correct');
+                tugScoreRight += 1;
+                ropePosition += 1; // Pull right
+                document.getElementById('scoreRight').innerText = tugScoreRight;
+                fb.className = "min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300";
+                fb.innerText = "✨ Benar! Tali tertarik ke Tim Kanan!";
+            } else {
+                playSoundEffect('wrong');
+                fb.className = "min-h-[30px] text-xs font-bold text-center py-1.5 rounded-xl bg-orange-200 text-orange-950 border border-orange-300";
+                fb.innerText = "❌ Kurang tepat, ayo fokus soal berikutnya!";
+            }
+
+            updateRopeVisual();
+
+            setTimeout(() => {
+                qIdxRight++;
+                renderQuestionRight();
+            }, 800);
+        }
+
+        function endTugGame(winnerTeamName) {
+            playSoundEffect('applause');
+            document.getElementById('gamePlayArea').classList.add('hidden');
+            const endCard = document.getElementById('gameEndCard');
+            endCard.classList.remove('hidden');
+            document.getElementById('winnerText').innerText = `🎉 ${winnerTeamName} Menang! 🎉`;
+            document.getElementById('winnerSubText').innerText = `Kerja tim yang sangat luar biasa! Kekompakan kalian menjawab soal emosi membuat tim menarik tali hingga garis akhir!`;
+        }
+
+        function restartTugGame() {
+            playSoundEffect('click');
+            initTugGame();
+        }
+
+        /* ================= TURNING RED PHOTO UPLOAD & NAPAS BALON (SECTION 5) ================= */
+        function handleTurningRedPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImg = document.getElementById('turningRedPreviewImg');
+                const defaultView = document.getElementById('turningRedDefaultView');
+                previewImg.src = e.target.result;
+                previewImg.classList.remove('hidden');
+                defaultView.classList.add('hidden');
+                playSoundEffect('chime');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        let isBreathingRunning = false;
+        let breathCycle = 0;
+        let breathTimer = null;
+
+        function toggleBreathingSession() {
+            playSoundEffect('click');
+            if (isBreathingRunning) {
+                stopBreathingSession();
+            } else {
+                startBreathingSession();
+            }
+        }
+
+        function startBreathingSession() {
+            isBreathingRunning = true;
+            breathCycle = 0;
+            document.getElementById('btnStartBreathing').innerHTML = `<i class="fa-solid fa-square"></i> Hentikan Napas`;
+            document.getElementById('btnStartBreathing').className = "px-8 py-3.5 bg-rose-500 hover:bg-rose-600 text-white font-fredoka font-bold rounded-2xl shadow-md touch-btn text-base flex items-center gap-2";
+            runBreathCycle();
+        }
+
+        function stopBreathingSession() {
+            isBreathingRunning = false;
+            clearTimeout(breathTimer);
+            const balloon = document.getElementById('breathBalloon');
+            balloon.style.transform = "scale(1)";
+            document.getElementById('breathText').innerText = "Siap?";
+            document.getElementById('btnStartBreathing').innerHTML = `<i class="fa-solid fa-play"></i> Mulai Napas Balon`;
+            document.getElementById('btnStartBreathing').className = "px-8 py-3.5 bg-brand-teal text-white font-fredoka font-bold rounded-2xl shadow-md hover:shadow-lg touch-btn text-base flex items-center gap-2";
+            updateCycleTracker(0);
+        }
+
+        function runBreathCycle() {
+            if (!isBreathingRunning) return;
+            const balloon = document.getElementById('breathBalloon');
+            const breathText = document.getElementById('breathText');
+
+            // Step 1: Inhale (4s)
+            breathText.innerText = "Tarik Napas... 🫁";
+            balloon.style.transform = "scale(1.8)";
+            playSoundEffect('pop');
+            updateCycleTracker(breathCycle + 1);
+
+            breathTimer = setTimeout(() => {
+                if (!isBreathingRunning) return;
+                // Step 2: Hold (2s)
+                breathText.innerText = "Tahan... ⏸️";
+
+                breathTimer = setTimeout(() => {
+                    if (!isBreathingRunning) return;
+                    // Step 3: Exhale (4s)
+                    breathText.innerText = "Hembuskan Pelan... 💨";
+                    balloon.style.transform = "scale(0.9)";
+
+                    breathTimer = setTimeout(() => {
+                        if (!isBreathingRunning) return;
+                        breathCycle++;
+                        if (breathCycle >= 6) {
+                            playSoundEffect('chime');
+                            breathText.innerText = "Selesai! 👏";
+                            balloon.style.transform = "scale(1)";
+                            stopBreathingSession();
+                        } else {
+                            runBreathCycle();
+                        }
+                    }, 4000);
+                }, 2000);
+            }, 4000);
+        }
+
+        function updateCycleTracker(activeCount) {
+            const dots = document.querySelectorAll('#breathCycleTracker span');
+            dots.forEach((dot, idx) => {
+                if (idx < activeCount) {
+                    dot.className = "w-3.5 h-3.5 rounded-full bg-brand-teal animate-pulse";
+                } else {
+                    dot.className = "w-3.5 h-3.5 rounded-full bg-slate-200";
+                }
+            });
+        }
+
+        /* ================= BUTTERFLY HUG & PIANO SYNTHESIZER (SECTION 6) ================= */
+        let hugTimerVal = 90;
+        let hugInterval = null;
+
+        function startButterflyHugTimer() {
+            playSoundEffect('click');
+            if (hugInterval) clearInterval(hugInterval);
+            const btn = document.getElementById('btnStartHugTimer');
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Berjalan...`;
+
+            const leftWing = document.getElementById('leftArmWing');
+            const rightWing = document.getElementById('rightArmWing');
+
+            hugInterval = setInterval(() => {
+                hugTimerVal--;
+                const mins = String(Math.floor(hugTimerVal / 60)).padStart(2, '0');
+                const secs = String(hugTimerVal % 60).padStart(2, '0');
+                document.getElementById('butterflyTimerDisplay').innerText = `${mins}:${secs}`;
+
+                // Alternate shoulder tap animation
+                if (hugTimerVal % 2 === 0) {
+                    leftWing.style.transform = "rotate(-8deg)";
+                    rightWing.style.transform = "rotate(0deg)";
+                } else {
+                    leftWing.style.transform = "rotate(0deg)";
+                    rightWing.style.transform = "rotate(8deg)";
+                }
+
+                if (hugTimerVal <= 0) {
+                    clearInterval(hugInterval);
+                    playSoundEffect('chime');
+                    btn.innerHTML = `<i class="fa-solid fa-check"></i> Selesai`;
+                    document.getElementById('hugInstructionText').innerText = "Luar biasa! Rasakan Ketenangan dalam Dirimu.";
+                }
+            }, 1000);
+        }
+
+        function resetButterflyHugTimer() {
+            playSoundEffect('click');
+            clearInterval(hugInterval);
+            hugTimerVal = 90;
+            document.getElementById('butterflyTimerDisplay').innerText = "01:30";
+            document.getElementById('btnStartHugTimer').innerHTML = `<i class="fa-solid fa-play"></i> Mulai 90 Detik`;
+            document.getElementById('hugInstructionText').innerText = "Tepuk bahu kiri & kanan bergantian secara pelan";
+        }
+
+        /* Pure Polyphonic Piano Synthesizer */
+        let isPianoPlaying = false;
+        let pianoInterval = null;
+
+        const pianoChords = [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 261.63, 329.63, 440.00], // Fmaj7
+            [196.00, 246.94, 293.66, 349.23]  // G7
+        ];
+
+        function playPianoTone(freq, delay) {
+            setTimeout(() => {
+                if (!isPianoPlaying) return;
+                initAudioEngine();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle'; // Smooth piano timbre
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.0);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 3.2);
+            }, delay);
+        }
+
+        function togglePianoMusic() {
+            initAudioEngine();
+            const btn = document.getElementById('btnPlayPiano');
+            const badge = document.getElementById('pianoStatusBadge');
+
+            if (isPianoPlaying) {
+                isPianoPlaying = false;
+                clearInterval(pianoInterval);
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Putar Piano`;
+                badge.innerText = "Matikan";
+                badge.className = "text-[10px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full";
+            } else {
+                isPianoPlaying = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> Hentikan Piano`;
+                badge.innerText = "🎶 Memutar Melodi Piano";
+                badge.className = "text-[10px] bg-emerald-500 text-white px-2.5 py-1 rounded-full font-bold animate-pulse";
+
+                let chordIdx = 0;
+                const playLoop = () => {
+                    const chord = pianoChords[chordIdx];
+                    chord.forEach((freq, idx) => {
+                        playPianoTone(freq, idx * 180);
+                    });
+                    chordIdx = (chordIdx + 1) % pianoChords.length;
+                };
+
+                playLoop();
+                pianoInterval = setInterval(playLoop, 3400);
+            }
+        }
+
+        function adjustPianoVolume(val) {
+            initAudioEngine();
+            if (masterGain) {
+                masterGain.gain.value = parseFloat(val);
+            }
+        }
+
+        /* ================= TAB SWITCHING LOGIC ================= */
+        function switchTab(tabId) {
+            playSoundEffect('click');
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Reset Tab Button Styling
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 touch-btn whitespace-nowrap";
+            });
+
+            // Set Active Tab Styling
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-brand-teal text-white shadow-sm touch-btn whitespace-nowrap";
+            }
+
+            if (tabId === 'tab-game') {
+                initTugGame();
+            }
+        }
+
+        /* Initial Setup */
+        window.onload = function() {
+            renderEmoticonCloud();
+            renderStudentBoard();
+        };
+    </script>
+</body>
+</html>
